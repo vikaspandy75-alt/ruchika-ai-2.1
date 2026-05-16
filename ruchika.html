@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+
+<title>RUCHIKA AI V6.1</title>
+
+<meta name="theme-color" content="#07041a">
+<meta name="description" content="RUCHIKA AI V6.1 - Smart AI Assistant by Himanshu">
+<meta name="keywords" content="AI Chat, Pollinations AI, Study AI, Image Generator">
+
+<link rel="manifest" href="manifest.json">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<style>
+
+:root{
+--bg:#07041a;
+--purple:#8A2FFF;
+--cyan:#00D4FF;
+--pink:#FF6B9D;
+--green:#4ade80;
+--glass:rgba(255,255,255,.08);
+--white:#ffffff;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:var(--bg);
+color:#fff;
+overflow-x:hidden;
+min-height:100vh;
+}
+
+.nebula{
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at 20% 20%,rgba(138,47,255,.25),transparent 25%),
+radial-gradient(circle at 80% 30%,rgba(0,212,255,.18),transparent 25%),
+radial-gradient(circle at 50% 80%,rgba(255,107,157,.18),transparent 25%),
+#07041a;
+z-index:-3;
+}
+
+.stars{
+position:fixed;
+inset:0;
+z-index:-2;
+}
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:#fff;
+border-radius:50%;
+animation:twinkle 4s infinite;
+}
+
+@keyframes twinkle{
+0%,100%{opacity:.2}
+50%{opacity:1}
+}
+
+.page{
+display:none;
+min-height:100vh;
+padding:20px;
+animation:fade .4s;
+}
+
+.page.active{
+display:block;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:none;
+}
+}
+
+.glass{
+background:var(--glass);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.08);
+border-radius:24px;
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+.robot-wrap{
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+margin-top:60px;
+}
+
+.robot{
+position:relative;
+width:180px;
+height:220px;
+animation:floatBot 4s ease-in-out infinite;
+}
+
+@keyframes floatBot{
+50%{
+transform:translateY(-10px);
+}
+}
+
+.face{
+width:140px;
+height:140px;
+background:linear-gradient(145deg,#101033,#1f1648);
+border-radius:40px;
+margin:auto;
+position:relative;
+box-shadow:0 0 35px rgba(138,47,255,.6);
+}
+
+.eye{
+position:absolute;
+width:24px;
+height:24px;
+background:var(--cyan);
+border-radius:50%;
+top:50px;
+box-shadow:0 0 20px var(--cyan);
+animation:blink 5s infinite;
+}
+
+.eye.left{
+left:35px;
+}
+
+.eye.right{
+right:35px;
+}
+
+@keyframes blink{
+0%,48%,52%,100%{
+height:24px;
+}
+50%{
+height:3px;
+}
+}
+
+.mouth{
+position:absolute;
+width:60px;
+height:10px;
+background:var(--pink);
+border-radius:20px;
+bottom:35px;
+left:40px;
+box-shadow:0 0 10px var(--pink);
+}
+
+.body{
+width:120px;
+height:60px;
+background:linear-gradient(135deg,var(--pink),var(--purple));
+margin:10px auto;
+border-radius:40px;
+}
+
+.antenna{
+position:absolute;
+width:6px;
+height:40px;
+background:var(--cyan);
+left:50%;
+top:-30px;
+transform:translateX(-50%);
+}
+
+.antenna::after{
+content:'';
+position:absolute;
+width:18px;
+height:18px;
+border-radius:50%;
+background:var(--pink);
+left:-6px;
+top:-10px;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.3);
+opacity:.5;
+}
+}
+
+.ring{
+position:absolute;
+width:190px;
+height:190px;
+border:4px solid transparent;
+border-top-color:var(--cyan);
+border-right-color:var(--purple);
+border-bottom-color:var(--pink);
+border-radius:50%;
+top:-20px;
+left:-5px;
+animation:spin 5s linear infinite;
+}
+
+@keyframes spin{
+to{
+transform:rotate(360deg);
+}
+}
+
+.center{
+text-align:center;
+}
+
+.progress{
+width:260px;
+height:12px;
+background:#222;
+border-radius:20px;
+overflow:hidden;
+margin:25px auto;
+}
+
+.progress div{
+height:100%;
+width:0;
+background:linear-gradient(90deg,var(--purple),var(--cyan));
+animation:load 3.5s linear forwards;
+}
+
+@keyframes load{
+to{
+width:100%;
+}
+}
+
+.btn{
+border:none;
+padding:14px 18px;
+border-radius:18px;
+background:linear-gradient(135deg,var(--purple),var(--cyan));
+color:#fff;
+font-weight:700;
+width:100%;
+margin-top:12px;
+font-size:15px;
+}
+
+input,textarea{
+width:100%;
+padding:14px;
+border:none;
+outline:none;
+border-radius:18px;
+background:rgba(255,255,255,.08);
+color:#fff;
+margin-top:12px;
+}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:18px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
+}
+
+.card{
+padding:18px;
+}
+
+.quick{
+text-align:center;
+font-size:14px;
+font-weight:600;
+}
+
+.hero{
+padding:24px;
+border-radius:28px;
+background:linear-gradient(135deg,var(--purple),var(--cyan));
+margin:18px 0;
+position:relative;
+overflow:hidden;
+}
+
+.fire{
+position:absolute;
+right:15px;
+top:15px;
+padding:8px 12px;
+background:#fff;
+color:#000;
+border-radius:20px;
+font-size:12px;
+animation:firePulse 1s infinite alternate;
+}
+
+@keyframes firePulse{
+to{
+transform:scale(1.08);
+}
+}
+
+.bottom-nav{
+position:fixed;
+bottom:12px;
+left:12px;
+right:12px;
+display:flex;
+justify-content:space-around;
+padding:12px;
+z-index:999;
+}
+
+.nav-btn{
+background:none;
+border:none;
+color:#fff;
+font-size:12px;
+}
+
+.orb-nav{
+width:60px;
+height:60px;
+border-radius:50%;
+background:linear-gradient(135deg,var(--purple),var(--cyan));
+margin-top:-30px;
+position:relative;
+overflow:hidden;
+}
+
+.orb-nav::before{
+content:'';
+position:absolute;
+inset:-10px;
+background:conic-gradient(
+from 0deg,
+#8A2FFF,
+#00D4FF,
+#FF6B9D,
+#8A2FFF
+);
+animation:spin 3s linear infinite;
+filter:blur(10px);
+z-index:-1;
+}
+
+.chat-box{
+height:60vh;
+overflow:auto;
+padding-bottom:120px;
+}
+
+.msg{
+padding:14px;
+border-radius:18px;
+margin:10px 0;
+max-width:90%;
+}
+
+.user{
+background:linear-gradient(135deg,var(--purple),var(--pink));
+margin-left:auto;
+}
+
+.ai{
+background:rgba(255,255,255,.08);
+}
+
+.chips{
+display:flex;
+gap:8px;
+overflow:auto;
+padding-bottom:10px;
+}
+
+.chip{
+padding:10px 14px;
+border-radius:20px;
+background:rgba(255,255,255,.08);
+white-space:nowrap;
+border:none;
+color:#fff;
+}
+
+.chat-input{
+position:fixed;
+bottom:90px;
+left:10px;
+right:10px;
+padding:10px;
+display:flex;
+gap:10px;
+}
+
+.toast{
+position:fixed;
+bottom:100px;
+left:50%;
+transform:translateX(-50%);
+padding:14px 20px;
+background:#111;
+border-radius:14px;
+display:none;
+z-index:1000;
+}
+
+@media(min-width:768px){
+
+.grid{
+grid-template-columns:repeat(3,1fr);
+}
+
+.chat-box{
+height:68vh;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="nebula"></div>
+
+<div class="stars" id="stars"></div>
+
+<div class="toast" id="toast"></div>
+
+<!-- SPLASH -->
+
+<section id="splash" class="page active center">
+
+<div class="robot-wrap">
+
+<div class="robot">
+
+<div class="ring"></div>
+
+<div class="antenna"></div>
+
+<div class="face">
+
+<div class="eye left"></div>
+
+<div class="eye right"></div>
+
+<div class="mouth"></div>
+
+</div>
+
+<div class="body"></div>
+
+</div>
+
+<h1>RUCHIKA AI V6.1</h1>
+
+<p id="loadingText">Initializing AI...</p>
+
+<div class="progress">
+<div></div>
+</div>
+
+</div>
+
+</section>
+
+<!-- LOGIN -->
+
+<section id="login" class="page">
+
+<div class="robot-wrap">
+
+<div class="robot">
+
+<div class="ring"></div>
+
+<div class="antenna"></div>
+
+<div class="face">
+
+<div class="eye left"></div>
+
+<div class="eye right"></div>
+
+<div class="mouth"></div>
+
+</div>
+
+<div class="body"></div>
+
+</div>
+
+</div>
+
+<div class="glass card">
+
+<h2>Welcome Back</h2>
+
+<input id="guestName" placeholder="Enter your full name">
+
+<button class="btn" onclick="guestLogin()">
+🚀 Continue
+</button>
+
+</div>
+
+</section>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="page">
+
+<div class="topbar">
+
+<div>
+
+<h2 id="greeting">
+Good morning, Himanshu! 👋
+</h2>
+
+<p>AI Powered Future</p>
+
+</div>
+
+<button class="btn" style="width:auto" onclick="showPage('chat')">
+💬 Chat
+</button>
+
+</div>
+
+<input placeholder="Ask anything..." onclick="showPage('chat')">
+
+<div class="hero">
+
+<div class="fire">
+🔥 STREAK
+</div>
+
+<h2>Unlimited AI Power</h2>
+
+<p>Chat, Study, Create Images & More</p>
+
+</div>
+
+<div class="grid">
+
+<div class="glass card quick">🤖 AI Chat</div>
+<div class="glass card quick">📚 Study</div>
+<div class="glass card quick">🎨 Images</div>
+<div class="glass card quick">📝 Notes</div>
+<div class="glass card quick">🧠 Memory</div>
+<div class="glass card quick">🔒 Security</div>
+
+</div>
+
+<div class="bottom-nav glass">
+
+<button class="nav-btn">
+🏠<br>Home
+</button>
+
+<button class="nav-btn" onclick="showPage('chat')">
+💬<br>Chat
+</button>
+
+<button class="nav-btn orb-nav"></button>
+
+<button class="nav-btn">
+🧰<br>Tools
+</button>
+
+<button class="nav-btn">
+👤<br>Profile
+</button>
+
+</div>
+
+</section>
+
+<!-- CHAT -->
+
+<section id="chat" class="page">
+
+<div class="topbar">
+
+<h2>AI Chat</h2>
+
+<button class="btn" style="width:auto" onclick="newChat()">
+New
+</button>
+
+</div>
+
+<div class="chips">
+
+<div class="chip">Ruchika Free</div>
+<div class="chip">Gemini</div>
+<div class="chip">DeepSeek</div>
+<div class="chip">GPT-4o</div>
+<div class="chip">Claude</div>
+
+<button class="chip" id="powerBtn" onclick="togglePowerMode()">
+⚡ POWER MODE OFF
+</button>
+
+</div>
+
+<div class="chat-box" id="chatBox"></div>
+
+<div class="chat-input glass">
+
+<input id="chatInput" placeholder="Type message...">
+
+<button class="btn" style="width:auto" onclick="sendMessage()">
+➤
+</button>
+
+</div>
+
+</section>
+
+<script>
+
+const pages=document.querySelectorAll('.page');
+
+for(let i=0;i<80;i++){
+
+const s=document.createElement('div');
+
+s.className='star';
+
+s.style.left=Math.random()*100+'%';
+
+s.style.top=Math.random()*100+'%';
+
+s.style.animationDelay=Math.random()*5+'s';
+
+document.getElementById('stars').appendChild(s);
+
+}
+
+const loadingMsgs=[
+'Initializing AI...',
+'Connecting models...',
+'Loading features...',
+'Almost ready...'
+];
+
+let loadIndex=0;
+
+setInterval(()=>{
+
+document.getElementById('loadingText').innerText=
+loadingMsgs[loadIndex%loadingMsgs.length];
+
+loadIndex++;
+
+},800);
+
+setTimeout(()=>{
+
+showPage('login');
+
+},3500);
+
+function showPage(id){
+
+pages.forEach(p=>p.classList.remove('active'));
+
+document.getElementById(id).classList.add('active');
+
+navigator.vibrate?.(50);
+
+}
+
+function toast(msg){
+
+const t=document.getElementById('toast');
+
+t.innerText=msg;
+
+t.style.display='block';
+
+setTimeout(()=>{
+
+t.style.display='none';
+
+},2500);
+
+}
+
+function guestLogin(){
+
+const name=
+document.getElementById('guestName').value.trim();
+
+if(!name){
+
+toast('Enter your name');
+
+return;
+
+}
+
+localStorage.setItem('ruchika_username',name);
+
+document.getElementById('greeting').innerHTML=
+`Good morning, ${name}! 👋`;
+
+showPage('dashboard');
+
+toast('Welcome '+name);
+
+}
+
+const chatBox=document.getElementById('chatBox');
+
+let powerMode=false;
+
+function togglePowerMode(){
+
+powerMode=!powerMode;
+
+const btn=document.getElementById('powerBtn');
+
+if(powerMode){
+
+btn.innerHTML='⚡ POWER MODE ON';
+
+btn.style.background=
+'linear-gradient(135deg,#8A2FFF,#00D4FF)';
+
+}else{
+
+btn.innerHTML='⚡ POWER MODE OFF';
+
+btn.style.background='rgba(255,255,255,.08)';
+
+}
+
+}
+
+function appendMessage(text,type){
+
+const div=document.createElement('div');
+
+div.className=`msg ${type}`;
+
+div.innerHTML=marked.parse(text);
+
+chatBox.appendChild(div);
+
+chatBox.scrollTop=chatBox.scrollHeight;
+
+}
+
+async function sendMessage(){
+
+const input=document.getElementById('chatInput');
+
+const msg=input.value.trim();
+
+if(!msg)return;
+
+appendMessage(msg,'user');
+
+input.value='';
+
+appendMessage('Typing...','ai');
+
+const messages=[];
+
+if(powerMode){
+
+messages.push({
+role:'system',
+content:'Give extremely detailed, comprehensive answers. Think deeply.'
+});
+
+}
+
+messages.push({
+role:'user',
+content:msg
+});
+
+try{
+
+const res=await fetch(
+'https://text.pollinations.ai/openai',
+{
+method:'POST',
+headers:{
+'Content-Type':'application/json'
+},
+body:JSON.stringify({
+model:'openai',
+messages:messages
+})
+}
+);
+
+const data=await res.json();
+
+chatBox.lastChild.remove();
+
+const aiReply=
+data.choices?.[0]?.message?.content ||
+data.message ||
+'No response';
+
+appendMessage(aiReply,'ai');
+
+}catch(e){
+
+chatBox.lastChild.remove();
+
+appendMessage(
+'API Error. Please try again.',
+'ai'
+);
+
+}
+
+}
+
+function newChat(){
+
+chatBox.innerHTML='';
+
+toast('New chat started');
+
+}
+
+if('serviceWorker' in navigator){
+
+navigator.serviceWorker.register('sw.js');
+
+}
+
+</script>
+
+</body>
+</html>
